@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>护心驿站 - 智慧护理网站</title>
+  <style>
+    body {
+      font-family: 'Microsoft YaHei', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #eef2f3, #d9e4f5);
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #4e73df, #2e59d9);
+      color: #fff;
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom-left-radius: 50% 10%;
+      border-bottom-right-radius: 50% 10%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    header p {
+      margin: 0.5rem 0 0;
+      font-size: 1rem;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #2e59d9;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 1rem 1.5rem;
+      display: block;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background: #224abe;
+      border-radius: 6px;
+    }
+    section {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+      animation: fadeIn 0.8s ease-in;
+    }
+    .card {
+      background: #fff;
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    h2 {
+      color: #2e59d9;
+      margin-bottom: 1rem;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 0.9rem;
+      margin: 0.6rem 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    button {
+      background: linear-gradient(90deg, #4e73df, #2e59d9);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s, background 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #5a8df0, #375fcf);
+    }
+    #messages p {
+      background: #f1f4ff;
+      padding: 0.8rem;
+      border-radius: 10px;
+      margin: 0.5rem 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    footer {
+      background: #2e59d9;
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 2rem;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>护心驿站</h1>
+    <p>智慧护理 · 关爱健康 · 守护身心</p >
+  </header>
+
+  <nav>
+    健康打卡
+    护理科普
+    心理角落
+    护理指导包
+    关于我们
+  </nav>
+
+  <section id="health" class="card">
+    <h2>健康打卡</h2>
+    <form id="healthForm">
+      <!-- 优化1：label通过for属性与input/select的id关联 -->
+      <label for="sleep">昨晚睡眠时长（小时）:</label>
+      <input type="number" id="sleep" min="0" max="24" placeholder="如：7" />
+
+      <label for="exercise">今天运动时长（分钟）:</label>
+      <input type="number" id="exercise" min="0" placeholder="如：30" />
+
+      <label for="mood">情绪状态:</label>
+      <select id="mood">
+        <option value="">请选择</option>
+        <option value="good">积极愉快</option>
+        <option value="normal">一般</option>
+        <option value="bad">焦虑低落</option>
+      </select>
+
+      <button type="button" onclick="generateFeedback()">提交</button>
+    </form>
+    <p id="feedback" style="font-weight:bold; color:#2e59d9; margin-top:1rem;"></p >
+  </section>
+
+  <section id="knowledge" class="card">
+    <h2>护理科普</h2>
+    <ul>
+      <li>🌙 如何科学改善睡眠质量</li>
+      <li>🍎 糖尿病患者的饮食小贴士</li>
+      <li>🧓 老年人家庭防跌倒指南</li>
+    </ul>
+  </section>
+
+  <section id="psychology" class="card">
+    <h2>心理护理角落</h2>
+    <textarea placeholder="写下你的心情..." id="message"></textarea>
+    <button onclick="postMessage()">匿名倾诉</button>
+    <div id="messages"></div>
+  </section>
+
+  <section id="guide" class="card">
+    <h2>护理指导包</h2>
+    <ul>
+      <li>📄 大学生健康作息表 (PDF)</li>
+      <li>📄 糖尿病饮食指导表 (PDF)</li>
+      <li>📄 老年人跌倒预防手册 (PDF)</li>
+    </ul>
+  </section>
+
+  <section id="about" class="card">
+    <h2>关于我们</h2>
+    <p>“护心驿站”由护理学专业大学生团队发起，致力于用智慧护理平台为大学生、慢病患者及老年人提供健康支持与心理关怀。我们相信：健康不仅是身体无病，更是身心平衡。</p >
+  </section>
+
+  <footer>
+    <p>© 2025 护心驿站 | 护理学专业大学生创新创业项目</p >
+  </footer>
+
+  <script>
+    // 优化2：页面加载时，读取localStorage中保存的倾诉内容
+    window.onload = () => {
+      document.getElementById('messages').innerHTML = localStorage.getItem('chatMsg') || '';
+    };
+
+    function generateFeedback() {
+      const sleep = document.getElementById("sleep").value;
+      const exercise = document.getElementById("exercise").value;
+      const mood = document.getElementById("mood").value;
+      let feedback = "";
+
+      if (sleep && sleep < 6) {
+        feedback += "😴 睡眠不足，请注意早睡，保证充足休息。 ";
+      } else if (sleep && sleep >= 8) {
+        feedback += "🌟 睡眠充足，继续保持好习惯！ ";
+      }
+
+      if (exercise && exercise < 30) {
+        feedback += "🏃 运动时间偏少，建议每天适度活动30分钟以上。 ";
+      } else if (exercise && exercise >= 30) {
+        feedback += "💪 运动量达标，保持良好习惯！ ";
+      }
+
+      if (mood === "good") {
+        feedback += "😊 情绪积极，对身心健康非常有益。";
+      } else if (mood === "normal") {
+        feedback += "🙂 情绪稳定，可以适当安排放松活动。";
+      } else if (mood === "bad") {
+        feedback += "💜 情绪低落，建议倾诉或做些放松活动，必要时寻求心理帮助。";
+      }
+
+      document.getElementById("feedback").innerText = feedback || "请填写完整信息后提交。";
+    }
+
+    function postMessage() {
+      const msgBox = document.getElementById("message");
+      const msg = msgBox.value.trim();
+      if (msg) {
+        const messagesDiv = document.getElementById("messages");
+        const p = document.createElement("p");
+        p.innerText = "匿名用户: " + msg;
+        messagesDiv.prepend(p);
+        msgBox.value = "";
+        // 优化2：新增——将倾诉内容保存到localStorage，刷新不丢失
+        localStorage.setItem('chatMsg', messagesDiv.innerHTML);
+      }
+    }
+  </script>
+</body>
+</html>
